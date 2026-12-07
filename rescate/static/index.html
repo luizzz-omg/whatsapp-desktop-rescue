@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="token" content="__TOKEN__">
+<title>Rescate de WhatsApp</title>
+<link rel="stylesheet" href="/static/styles.css">
+<script src="/static/app.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Rescate de WhatsApp</h1>
+    <p class="sub">Recupera los chats que guardó WhatsApp Desktop en esta computadora y llévalos a tu Android.</p>
+  </div>
+  <div class="work">
+    <small>Carpeta de trabajo</small>
+    <code id="carpeta">…</code>
+    <div class="row"><button class="ghost" id="cambiarCarpeta">Cambiar</button><button class="ghost" id="abrirCarpeta">Abrir</button></div>
+  </div>
+</header>
+
+<main>
+  <section class="card" id="paso1">
+    <div class="num">1</div>
+    <div class="body">
+      <h2>Copiar los chats de WhatsApp Desktop</h2>
+      <p class="warn"><b>Hazlo antes de registrar tu número en otro celular.</b> Al registrarlo, WhatsApp cierra la sesión de la computadora y borra lo que guardaba.</p>
+      <div id="paquetes" class="list"></div>
+      <div class="row">
+        <button id="copiar">Copiar y leer mis chats</button>
+        <button class="ghost" id="usarCopia">Usar una copia de la carpeta del paquete…</button>
+      </div>
+      <p id="copiasGuardadas" class="hint"></p>
+      <p class="hint">Solo se lee; no se cambia nada de WhatsApp Desktop. Primero se guarda la copia y después se leen los chats, así que aunque algo falle la copia queda a salvo. Puedes repetirlo cuando quieras: cada copia se suma al historial sin borrar nada. Para la copia más limpia, sal de WhatsApp Desktop desde el icono junto al reloj (sin cerrar sesión) antes de copiar.</p>
+    </div>
+  </section>
+
+  <section class="card" id="paso2">
+    <div class="num">2</div>
+    <div class="body">
+      <h2>Tus chats en la computadora</h2>
+      <div id="historial" class="stats"><p class="hint">Todavía no hay copias.</p></div>
+      <div class="row">
+        <a class="button" id="abrirVisor" target="_blank" hidden>Abrir mis chats</a>
+        <button class="ghost" id="descargar">Descargar adjuntos recientes</button>
+        <button class="ghost" id="zip">Crear ZIP del visor</button>
+        <button class="ghost" id="releer">Volver a leer las copias guardadas</button>
+      </div>
+      <p class="hint">“Descargar adjuntos recientes” pide al servidor de medios de WhatsApp las fotos, audios y videos que aún tenga (normalmente solo las últimas 2–4 semanas), con las claves guardadas en tu computadora. Cada archivo se verifica antes de guardarlo.</p>
+    </div>
+  </section>
+
+  <section class="card" id="paso3">
+    <div class="num">3</div>
+    <div class="body">
+      <h2>Llevarlos a tu Android</h2>
+      <ol class="steps">
+        <li>En el celular, restaura o configura WhatsApp con tu número.</li>
+        <li>En WhatsApp: <i>Ajustes → Chats → Copia de seguridad → Copia de seguridad cifrada de extremo a extremo</i>. Elige <b>clave de cifrado de 64 dígitos</b>, anótala y toca <b>Guardar</b>.</li>
+        <li>Pasa a esta computadora el archivo <code>Android/media/com.whatsapp/WhatsApp/Databases/msgstore.db.crypt15</code> (cable o nube).</li>
+      </ol>
+      <label class="field">Copia del celular (<code>msgstore.db.crypt15</code>)
+        <input type="file" id="archivo" accept=".crypt15">
+      </label>
+      <label class="field">Clave de 64 dígitos
+        <input type="password" id="clave" autocomplete="off" spellcheck="false" placeholder="64 caracteres: números del 0 al 9 y letras de la a a la f">
+      </label>
+      <div class="row"><button id="combinar">Preparar la copia para el celular</button></div>
+      <p class="hint">La clave se usa solo en esta computadora y no se guarda. Tus mensajes del celular quedan idénticos; si algo no cuadra, no se genera la copia.</p>
+      <div id="resultado"></div>
+    </div>
+  </section>
+
+  <section class="card" id="registro" hidden>
+    <div class="body">
+      <h2 id="trabajoNombre">Proceso</h2>
+      <div class="bar" id="barra" hidden><span></span></div>
+      <pre id="log"></pre>
+    </div>
+  </section>
+</main>
+
+<footer>Herramienta independiente, no afiliada a WhatsApp ni a Meta. Úsala solo con tu propia cuenta.</footer>
+</body>
+</html>

@@ -1,0 +1,21 @@
+# Entornos y compilación
+.venv/
+__pycache__/
+*.pyc
+build/
+dist/
+*.spec
+.pytest_cache/
+
+# Nunca subir datos de WhatsApp ni copias de seguridad
+*.crypt12
+*.crypt14
+*.crypt15
+*.sqlite
+*.db
+*.db-wal
+*.db-shm
+WhatsApp-Rescate/
+copias/
+para-el-celular/
+subidas/

@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "whatsapp-desktop-rescue"
+version = "1.0.0"
+description = "Recupera el historial de WhatsApp Desktop (Windows) y lo incorpora a una copia cifrada de WhatsApp para Android."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = ["cryptography>=42", "Pillow>=10"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+exe = ["pyinstaller>=6"]
+
+[project.scripts]
+rescate-whatsapp = "rescate.server:main"
+
+[tool.setuptools]
+packages = ["rescate", "rescate._vendor", "rescate._vendor.ccl_simplesnappy", "rescate._vendor.ccl_chromium_reader",
+            "rescate._vendor.ccl_chromium_reader.serialization_formats", "rescate._vendor.ccl_chromium_reader.storage_formats"]
+
+[tool.setuptools.package-data]
+rescate = ["static/*", "_vendor/*.txt"]
