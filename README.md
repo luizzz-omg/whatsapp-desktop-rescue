@@ -51,7 +51,7 @@ Me robaron el celular. La última copia de seguridad del teléfono era de hacía
 ## Uso rápido
 
 ```bat
-git clone https://github.com/<tu-usuario>/whatsapp-desktop-rescue.git
+git clone https://github.com/luizzz-omg/whatsapp-desktop-rescue.git
 cd whatsapp-desktop-rescue
 iniciar.bat
 ```
